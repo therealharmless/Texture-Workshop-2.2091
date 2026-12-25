@@ -23,7 +23,7 @@ protected:
     CCSprite* outline;
     CCSprite* filterPopdown;
     CCLabelBMFont* pageCount;
-    CCLabelBMFont* errorText;
+    CCLabelBMFont* errorText = nullptr;
     
     CCMenuItemSpriteExtra* refreshButton;
     CCMenuItemSpriteExtra* searchBtn;

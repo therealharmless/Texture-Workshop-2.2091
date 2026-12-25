@@ -302,17 +302,6 @@ bool TWSLayer::init() {
     creatorInp->setPositionX(113);
     creatorInp->setZOrder(1);
 
-    auto fuckTouchPrio = CCSprite::createWithSpriteFrameName("TWS_ButtonLarge.png"_spr);
-    fuckTouchPrio->setScaleX(0.8);
-    auto fuckTouchPrioBtn = CCMenuItemSpriteExtra::create(
-        fuckTouchPrio,
-        this,
-        menu_selector(TWSLayer::onRefresh)
-    );
-    filterMenu->addChild(fuckTouchPrioBtn);
-    fuckTouchPrioBtn->setPositionX(113);
-    fuckTouchPrio->setOpacity(0); // genuinely the most scuffed thing i have ever done but if it gets the job done it works for me
-
     auto buttonSpr1 = CCSprite::createWithSpriteFrameName("TWS_ButtonLarge.png"_spr);
     auto featuredSpr = CCSprite::createWithSpriteFrameName("GJ_sStarsIcon_001.png");
     buttonSpr1->addChild(featuredSpr);
@@ -410,6 +399,7 @@ void TWSLayer::getTexturePacks(std::string searchQuery) {
 
     if (errorText) {
         outline->removeChild(errorText, true);
+        errorText = nullptr;
     }
 
     //if (nextPage && nextPage->isVisible()) nextPage->setVisible(false);
@@ -487,7 +477,10 @@ void TWSLayer::getTexturePacks(std::string searchQuery) {
                     setupTPCells();
                 }
             } else {
-                if (errorText) errorText->removeMeAndCleanup();
+                if (errorText) {
+                    errorText->removeMeAndCleanup();
+                    errorText = nullptr;
+                }
                 errorText = CCLabelBMFont::create(fmt::format("Something went wrong while getting TPs!\nPlease try again later.\n\nError Code - {}", res.code()).c_str(), "bigFont.fnt");
                 outline->addChild(errorText);
                 errorText->setScale(0.3);
