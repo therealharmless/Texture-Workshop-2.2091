@@ -1,7 +1,14 @@
 #pragma once
 #include <Geode/Geode.hpp>
+#include <Geode/utils/web.hpp>
+#include <Geode/utils/async.hpp>
+#include <asp/fs.hpp>
 
 using namespace geode::prelude;
+
+inline asp::fs::Path getTexturePackPath(std::string const& packName) {
+    return Loader::get()->getInstalledMod("geode.texture-loader")->getConfigDir() / "packs" / fmt::format("{}.zip", packName);
+}
 
 class TWSPackCell;
 class TWSPackInfo;

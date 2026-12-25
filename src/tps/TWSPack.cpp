@@ -39,7 +39,7 @@ void TWSPack::downloadTP() {
             }
 
             if (res.ok()) {
-                if(res.into(fmt::format("{}/packs/{}.zip", Loader::get()->getInstalledMod("geode.texture-loader")->getConfigDir(), TPName))) {
+                if (res.into(getTexturePackPath(TPName))) {
                     Notification::create("Download Complete!", CCSprite::createWithSpriteFrameName("GJ_completesIcon_001.png"));
                     downloadSuccessful = true;
                     isDownloading = false;

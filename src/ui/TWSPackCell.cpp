@@ -140,7 +140,7 @@ bool TWSPackCell::init(TWSPack* tp, bool other) {
     texturePack->downloadingIndicator->m_groove->setAnchorPoint({1, 0.5});
     texturePack->downloadingIndicator->m_touchLogic->setVisible(false);
 
-    if (std::filesystem::exists(fmt::format("{}/packs/{}.zip", Loader::get()->getInstalledMod("geode.texture-loader")->getConfigDir(), texturePack->TPName))) {
+    if (getTexturePackPath(texturePack->TPName).exists()) {
         if (texturePack->TPVersion != Mod::get()->getSavedValue<std::string>(texturePack->TPName)) {
             gradient = CCLayerGradient::create(ccc4(0, 0, 0, 100), ccc4(0, 60, 255, 99.96000000000001));
             gradient->setContentSize(this->getContentSize());
@@ -185,8 +185,10 @@ void TWSPackCell::onDelete(CCObject*) {
         "Nope", "Yeah",
         [this](auto, bool btn2) {
             if (btn2) {
-                std::string fileName = fmt::format("{}/packs/{}.zip", Loader::get()->getInstalledMod("geode.texture-loader")->getConfigDir(), texturePack->TPName);
-                std::filesystem::remove(fileName);
+                auto fileName = getTexturePackPath(texturePack->TPName);
+                if (!asp::fs::remove(fileName)) {
+                    log::warn("Failed to delete {}", fileName);
+                }
                 Notification::create(fmt::format("Deleted {}!", texturePack->TPName), CCSprite::createWithSpriteFrameName("GJ_completesIcon_001.png"))->show();
                 this->removeChild(gradient);
                 gradient = nullptr;
@@ -210,7 +212,7 @@ void TWSPackCell::updateDownloadStata() { // stata :joy:
         texturePack->downloadingIndicator->setVisible(texturePack->isDownloading);
     }
 
-    if (!std::filesystem::exists(fmt::format("{}/packs/{}.zip", Loader::get()->getInstalledMod("geode.texture-loader")->getConfigDir(), texturePack->TPName))) {
+    if (!getTexturePackPath(texturePack->TPName).exists()) {
         tpDownload->setVisible(!texturePack->isDownloading);
     }
 

@@ -35,6 +35,7 @@ Sinc - Nova (Sayodiv) ~ Trial Moderator
 M336 -  Backend Code
 Brift, Dremsk1y - Assets
 ShineUA, Alphalaneous, TheSillyDoggo - Pull Requests
+therealharmless - 2.2091 Port
 
 ~ Special Thanks ~
 All my friends for being there for me <3 

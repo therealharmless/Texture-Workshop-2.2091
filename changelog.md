@@ -1,3 +1,7 @@
+# 2.2.0
+- Ported to Geometry Dash 2.2091 (Geode 6.1.0)
+- Fork maintained by therealharmless, with credit to Uproxide and contributors
+
 # 2.1.2
 - Add error codes to errors (and update error position)
 
